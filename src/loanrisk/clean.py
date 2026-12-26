@@ -41,7 +41,7 @@ def fill_missing(df: pd.DataFrame) -> pd.DataFrame:
 
 def clean(df: pd.DataFrame) -> pd.DataFrame:
     """Full cleaning step used by training, the Airflow DAG and CI."""
-    return fill_missing(drop_invalid_rows(normalise_region(df)))
+    return fill_missing(drop_invalid_rows(normalise_region(to_numbers(df))))
 
 
 def main() -> None:
